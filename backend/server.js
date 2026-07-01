@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import expenseRoutes from "./routes/expenses.js";
+import authRoutes from "./routes/auth.js";
 import dns from "dns";
 
 dotenv.config();
@@ -15,6 +16,7 @@ dns.setServers(["8.8.8.8"]);
 app.use(cors());
 app.use(express.json());
 
+app.use("/api/auth", authRoutes);
 app.use("/api/expenses", expenseRoutes);
 
 mongoose
